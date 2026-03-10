@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - House of Meila</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div style="text-align:center;margin-bottom:36px">
+      <div style="display:flex;justify-content:center;margin-bottom:14px"><div class="login-mono">M</div></div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin-bottom:5px">Espace Administration</p>
+      <p style="font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500">House of Meila</p>
+    </div>
+    <div class="login-err" id="login-err">Mot de passe incorrect. Reessayez.</div>
+    <div class="form-field">
+      <label class="form-label">Mot de passe</label>
+      <input class="form-input" type="password" id="pw-input" placeholder="**********">
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-top:8px" onclick="doLogin()">Acceder au panneau</button>
+  </div>
+</div>
+
+<!-- MOBILE TOPBAR -->
+<div class="mob-topbar" id="mob-topbar" style="display:none">
+  <button class="mob-menu-btn" onclick="toggleMobSidebar()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <span style="font-family:'Cormorant Garamond',serif;font-size:18px;color:rgba(255,255,255,.85)">House of Meila</span>
+  <span style="font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;font-weight:600">Admin</span>
+</div>
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleMobSidebar()"></div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-brand">
+        <div class="sidebar-mono" id="sidebar-mono">M</div>
+        <span>House of Meila</span>
+      </div>
+      <p class="sidebar-badge">Panneau Admin</p>
+    </div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section-lbl">Dashboard</p>
+      <div class="nav-item active" onclick="showPanel('overview',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Vue d'ensemble
+      </div>
+      <p class="sidebar-section-lbl">Catalogue</p>
+      <div class="nav-item" onclick="showPanel('products',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>Tous les produits
+      </div>
+      <div class="nav-item" onclick="showPanel('add',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Ajouter un produit
+      </div>
+      <p class="sidebar-section-lbl">Configuration</p>
+      <div class="nav-item" onclick="showPanel('settings',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Parametres
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <a class="sidebar-link" href="house-of-meila.html" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Voir le site public
+      </a>
+      <div class="sidebar-link" onclick="doLogout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Deconnexion
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h1 class="page-title" id="page-title">Vue <em>d'ensemble</em></h1>
+      <a class="view-site-btn" href="house-of-meila.html" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        Site public
+      </a>
+    </div>
+
+    <div class="content-body">
+
+      <!-- OVERVIEW -->
+      <div class="panel active" id="panel-overview">
+        <div class="stats-row" id="stats-row"></div>
+        <div style="background:var(--parchment);padding:32px;border:1px solid var(--border)">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;margin-bottom:12px">Bienvenue, <em style="font-style:italic;color:var(--gold-dark)">House of Meila</em></p>
+          <p style="font-size:13px;color:var(--mist);line-height:1.9;max-width:600px;font-weight:300">Gerez votre catalogue depuis cet espace. Ajoutez vos bijoux, uploadez vos photos via Google Drive ou lien direct. Les changements s'appliquent instantanement sur le site public.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px">
+            <div style="padding:18px;background:rgba(201,169,110,.07);border-left:3px solid var(--gold)">
+              <p style="font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px">Google Drive</p>
+              <p style="font-size:12px;color:var(--ash);line-height:1.8;font-weight:300">Partagez le lien Drive en acces public, collez-le — le systeme le convertit automatiquement.</p>
+            </div>
+            <div style="padding:18px;background:rgba(201,169,110,.07);border-left:3px solid var(--gold)">
+              <p style="font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px">URL Directe</p>
+              <p style="font-size:12px;color:var(--ash);line-height:1.8;font-weight:300">Collez un lien image direct (jpg, png, webp) depuis n'importe quel hebergeur.</p>
+            </div>
+          </div>
+          <div style="margin-top:22px;padding:16px;background:rgba(201,169,110,.05);border:1px solid var(--border)">
+            <p style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);font-weight:700;margin-bottom:8px">Important</p>
+            <p style="font-size:12px;color:var(--ash);line-height:1.8;font-weight:300">Les produits que vous ajoutez ici apparaissent automatiquement sur <strong>house-of-meila.html</strong>. Assurez-vous que les deux fichiers sont dans le meme dossier.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="panel" id="panel-products">
+        <div class="products-header">
+          <h3>Catalogue de produits</h3>
+          <button class="btn btn-gold" onclick="showPanel('add',document.querySelectorAll('.nav-item')[2])">+ Nouveau produit</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="product-table">
+            <thead><tr><th style="width:58px">Photo</th><th>Produit</th><th>Categorie</th><th>Prix</th><th style="width:96px">Actions</th></tr></thead>
+            <tbody id="product-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADD PRODUCT -->
+      <div class="panel" id="panel-add">
+        <div class="form-card">
+          <h2 class="form-card-title">Ajouter un nouveau produit</h2>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label">Nom du produit *</label>
+              <input class="form-input" id="new-name" placeholder="ex: Collier Elegance Doree">
+            </div>
+            <div class="form-field">
+              <label class="form-label">Prix (HTG) *</label>
+              <input class="form-input" id="new-price" type="number" placeholder="ex: 3500">
+            </div>
+            <div class="form-field">
+              <label class="form-label">Categorie *</label>
+              <select class="form-select" id="new-cat">
+                <option value="">Choisir une categorie</option>
+                <option value="jeu_de_bijoux">Jeu de bijoux</option>
+                <option value="collier">Collier</option>
+                <option value="bracelet">Bracelet</option>
+                <option value="bague">Bague</option>
+                <option value="chevillere">Chevillere</option>
+                <option value="tour_de_cou">Tour de cou</option>
+                <option value="montre">Montre</option>
+                <option value="valise">Valise</option>
+                <option value="lunettes">Lunettes</option>
+                <option value="autres">Autres</option>
+              </select>
+            </div>
+            <div class="form-field span2">
+              <label class="form-label">Description (optionnel)</label>
+              <textarea class="form-textarea" id="new-desc" placeholder="Decrivez le produit : style, matiere, finitions..."></textarea>
+            </div>
+
+            <!-- IMAGE -->
+            <div class="form-field span2">
+              <label class="img-section-label">Photo du produit</label>
+              <div class="method-tabs">
+                <button class="method-tab active" onclick="switchTab('gdrive',this)">&#x1F4C1; Google Drive</button>
+                <button class="method-tab" onclick="switchTab('url',this)">&#x1F517; URL web</button>
+                <button class="method-tab" onclick="switchTab('upload',this)">&#x1F4F7; Ma Galerie</button>
+              </div>
+
+              <!-- TAB: Google Drive -->
+              <div class="method-panel active" id="tab-gdrive">
+                <div class="steps-box">
+                  <div class="step-row"><div class="step-num">1</div><p>Ouvrez <strong>Google Drive</strong> &rarr; clic droit sur la photo &rarr; <strong>"Obtenir le lien"</strong> &rarr; <strong>"Tout le monde avec le lien"</strong></p></div>
+                  <div class="step-row"><div class="step-num">2</div><p>Copiez le lien : <code>drive.google.com/file/d/VOTRE_ID/view</code></p></div>
+                  <div class="step-row"><div class="step-num">3</div><p>Collez ci-dessous — la conversion est <strong>automatique</strong></p></div>
+                </div>
+                <div class="form-field" style="margin-bottom:0">
+                  <label class="form-label">Lien Google Drive</label>
+                  <input class="form-input" id="gdrive-input" placeholder="https://drive.google.com/file/d/VOTRE_ID/view?usp=sharing" oninput="autoConvertGdrive(this.value)">
+                </div>
+                <div class="convert-result" id="gdrive-result"></div>
+              </div>
+
+              <!-- TAB: URL directe -->
+              <div class="method-panel" id="tab-url">
+                <p style="font-size:12px;color:var(--mist);margin-bottom:13px;line-height:1.7;font-weight:300">Collez un lien d'image trouvee sur le web ou depuis votre hebergeur. La photo apparait immediatement en apercu.</p>
+                <input class="form-input" id="url-direct" placeholder="https://exemple.com/photo.jpg" oninput="setImgFromUrl(this.value)">
+              </div>
+
+              <!-- TAB: Upload depuis galerie -->
+              <div class="method-panel" id="tab-upload">
+                <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-upload-input').click()" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <h4>Choisir une photo</h4>
+                  <p>Cliquez ou glissez-deposez votre photo ici<br><span style="color:var(--gold-dark);font-weight:500">Depuis votre telephone, ordinateur ou tablette</span></p>
+                  <p style="font-size:10.5px;margin-top:8px;color:var(--mist)">JPG, PNG, WEBP — max recommande 5 Mo</p>
+                </div>
+                <input type="file" id="file-upload-input" accept="image/*" style="display:none" onchange="handleProductImgUpload(this)">
+                <div id="upload-progress" style="display:none;margin-top:12px;font-size:12px;color:var(--gold-dark);font-weight:500">
+                  <div style="height:3px;background:var(--champagne);overflow:hidden;margin-bottom:8px"><div id="upload-bar" style="height:100%;width:0%;background:var(--gold);transition:width .3s"></div></div>
+                  Compression en cours...
+                </div>
+              </div>
+
+              <!-- APERCU COMMUN -->
+              <div class="img-preview" id="img-preview">
+                <div class="img-preview-inner">
+                  <div class="img-preview-thumb"><img id="img-preview-el" src="" alt="" onerror="this.style.opacity='.3'"></div>
+                  <div class="img-preview-meta">
+                    <strong>&#x2705; Image selectionnee — sera visible sur le site public</strong>
+                    <span id="img-preview-url"></span>
+                  </div>
+                </div>
+                <button class="img-clear" onclick="clearImg()">&#x2715; Retirer l'image</button>
+              </div>
+              <input type="hidden" id="new-img-url">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="addProduct()">Ajouter le produit</button>
+            <button class="btn btn-ghost" onclick="clearForm()">Effacer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="panel" id="panel-settings">
+        <div class="settings-grid">
+          <div class="settings-section full">
+            <p class="settings-section-title">Logo du site</p>
+            <div class="logo-upload-area" onclick="document.getElementById('logo-file-input').click()">
+              <img id="logo-preview-img" class="logo-preview-img" src="" alt="">
+              <p class="logo-hint"><strong>Cliquez pour importer votre logo</strong>PNG transparent recommande — JPG, SVG, WEBP acceptes</p>
+            </div>
+            <input type="file" id="logo-file-input" accept="image/*" style="display:none" onchange="handleLogoUpload(this)">
+            <div style="display:flex;align-items:center;gap:12px;margin-top:13px">
+              <span style="font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);font-weight:600;flex-shrink:0;white-space:nowrap">Ou URL :</span>
+              <input class="form-input" id="settings-logo-url" placeholder="https://...">
+            </div>
+          </div>
+          <div class="settings-section">
+            <p class="settings-section-title">WhatsApp</p>
+            <div class="form-field"><label class="form-label">Numero</label><input class="form-input" id="s-whatsapp" placeholder="50941641700"></div>
+            <div class="form-field"><label class="form-label">Message pre-rempli</label><textarea class="form-textarea" id="s-msg" placeholder="Bonjour House of Meila, je souhaite commander"></textarea></div>
+          </div>
+          <div class="settings-section">
+            <p class="settings-section-title">Reseaux sociaux</p>
+            <div class="form-field"><label class="form-label">Instagram</label><input class="form-input" id="s-instagram" placeholder="https://instagram.com/..."></div>
+            <div class="form-field"><label class="form-label">Facebook</label><input class="form-input" id="s-facebook" placeholder="https://facebook.com/..."></div>
+            <div class="form-field"><label class="form-label">TikTok</label><input class="form-input" id="s-tiktok" placeholder="https://tiktok.com/..."></div>
+          </div>
+          <div class="settings-section full">
+            <p class="settings-section-title">Texte de la boutique</p>
+            <div class="form-field"><label class="form-label">Barre d'annonce</label><input class="form-input" id="s-announcement" placeholder="ex: Livraison disponible — Commandez via WhatsApp"></div>
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top:22px">
+          <button class="btn btn-primary" onclick="saveSettings()">Enregistrer les parametres</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-text"></span>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
